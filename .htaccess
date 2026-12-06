@@ -7,15 +7,19 @@
     RewriteEngine On
     RewriteBase /
 
-    # Normalize sub-route relative asset requests (e.g. /shop/assets/foo.png or /product/slug/assets/foo.png)
-    RewriteRule ^.+/(assets/.*)$ $1 [L]
+    # Route PayFast ITN and preflight endpoints to PHP handlers on cPanel
+    RewriteRule ^api/payfast-notify/?$ api/payfast-notify.php [L,QSA]
+    RewriteRule ^api/payfast-preflight/?$ api/payfast-preflight.php [L,QSA]
 
-    # Route legacy WordPress upload paths to /assets/
-    RewriteRule ^wp-content/uploads/(?:\d{4}/\d{2}/)?([^/]+?)(?:-\d+x\d+)?(\.[a-zA-Z0-9]+)$ assets/$1$2 [L]
+    # Route any /assets/... requests to /flp-assets/... (unlocked production asset directory)
+    RewriteRule ^assets/(.*)$ flp-assets/$1 [L]
 
-    # Route /shop, /store, /bookshop, /cart, /checkout, and /product/* to shop.html
-    RewriteRule ^(shop|store|bookshop|cart|checkout)/?$ shop.html [L,QSA]
-    RewriteRule ^product/[^/]+/?$ shop.html [L,QSA]
+    # Normalize sub-route relative asset requests
+    RewriteRule ^.+/(flp-assets/.*)$ $1 [L]
+    RewriteRule ^.+/(assets/.*)$ flp-assets/$1 [L]
+
+    # Route legacy WordPress upload paths to /flp-assets/
+    RewriteRule ^wp-content/uploads/(?:\d{4}/\d{2}/)?([^/]+?)(?:-\d+x\d+)?(\.[a-zA-Z0-9]+)$ flp-assets/$1$2 [L]
 </IfModule>
 
 # 2. UTF-8 Encoding
