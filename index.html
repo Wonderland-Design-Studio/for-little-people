@@ -12,8 +12,110 @@
       window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-    <title>For Little People</title>
-    <meta name="description" content="We are here for the little people with big dreams. Fostering creativity, kindness, and independence from an early age.">
+    <title>For Little People | South African Children's Books &amp; Animations by Thabisile Sambo</title>
+    <meta name="description" content="For Little People creates inclusive South African children's books and animations by Thabisile Sambo. Shop The Perfect Christmas, I am Beautiful and So Are You!, The Story of a Hundred Dresses, and Bumble the Bee with nationwide courier delivery.">
+    <meta name="keywords" content="For Little People, South African children's books, Thabisile Sambo, diverse children's books South Africa, The Perfect Christmas book, I am Beautiful and So Are You, The Story of a Hundred Dresses, Bumble the Bee, kids storybooks ZA">
+    <meta name="author" content="Thabisile Sambo">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://forlittlepeople.co.za/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_ZA">
+    <meta property="og:site_name" content="For Little People">
+    <meta property="og:title" content="For Little People | South African Children's Books &amp; Animations">
+    <meta property="og:description" content="We are here for the little people with big dreams. Shop inclusive South African children's storybooks by Thabisile Sambo with nationwide courier delivery.">
+    <meta property="og:url" content="https://forlittlepeople.co.za/">
+    <meta property="og:image" content="https://forlittlepeople.co.za/flp-assets/ThePerfectChristmas_cover.png">
+    <meta property="og:image:alt" content="The Perfect Christmas by Thabisile Sambo - For Little People">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="For Little People | South African Children's Books &amp; Animations">
+    <meta name="twitter:description" content="We are here for the little people with big dreams. Shop inclusive South African children's storybooks by Thabisile Sambo.">
+    <meta name="twitter:image" content="https://forlittlepeople.co.za/flp-assets/ThePerfectChristmas_cover.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "For Little People",
+          "url": "https://forlittlepeople.co.za/",
+          "logo": "https://forlittlepeople.co.za/flp-assets/final-logo-Trademark-.png",
+          "email": "admin@forlittlepeople.co.za",
+          "founder": {
+            "@type": "Person",
+            "name": "Thabisile Sambo"
+          },
+          "areaServed": "ZA"
+        },
+        {
+          "@type": "WebSite",
+          "name": "For Little People",
+          "url": "https://forlittlepeople.co.za/"
+        },
+        {
+          "@type": "ItemList",
+          "name": "For Little People Children's Books",
+          "itemListElement": [
+            {
+              "@type": "Book",
+              "position": 1,
+              "name": "The Perfect Christmas",
+              "author": { "@type": "Person", "name": "Thabisile Sambo" },
+              "image": "https://forlittlepeople.co.za/flp-assets/ThePerfectChristmas_cover.png",
+              "offers": {
+                "@type": "Offer",
+                "price": "280.00",
+                "priceCurrency": "ZAR",
+                "availability": "https://schema.org/InStock",
+                "url": "https://forlittlepeople.co.za/#books"
+              }
+            },
+            {
+              "@type": "Book",
+              "position": 2,
+              "name": "I am Beautiful and So Are You!",
+              "author": { "@type": "Person", "name": "Thabisile Sambo" },
+              "image": "https://forlittlepeople.co.za/flp-assets/Iambeautiful_cover.png",
+              "offers": {
+                "@type": "Offer",
+                "price": "260.00",
+                "priceCurrency": "ZAR",
+                "availability": "https://schema.org/InStock",
+                "url": "https://forlittlepeople.co.za/#books"
+              }
+            },
+            {
+              "@type": "Book",
+              "position": 3,
+              "name": "The Story of a Hundred Dresses",
+              "author": { "@type": "Person", "name": "Thabisile Sambo" },
+              "image": "https://forlittlepeople.co.za/flp-assets/HundredDresses_cover.png",
+              "offers": {
+                "@type": "Offer",
+                "price": "260.00",
+                "priceCurrency": "ZAR",
+                "availability": "https://schema.org/InStock",
+                "url": "https://forlittlepeople.co.za/#books"
+              }
+            },
+            {
+              "@type": "Book",
+              "position": 4,
+              "name": "The Story of Bumble the Bee",
+              "author": { "@type": "Person", "name": "Thabisile Sambo" },
+              "image": "https://forlittlepeople.co.za/flp-assets/BumbleBee_cover.png",
+              "offers": {
+                "@type": "Offer",
+                "price": "260.00",
+                "priceCurrency": "ZAR",
+                "availability": "https://schema.org/InStock",
+                "url": "https://forlittlepeople.co.za/#books"
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
     <meta name="theme-color" content="#fbc4d4">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -3072,7 +3174,7 @@
         }
     }
 </style>
-    <link rel="stylesheet" href="flp-assets/ecommerce.css?v=202611181330">
+    <link rel="stylesheet" href="flp-assets/ecommerce.css?v=202612101731">
 </head>
 <body>
     <!-- Google Tag Manager (noscript) -->
@@ -5337,7 +5439,8 @@ async function processPayFastCheckout(event) {
 // 6. POST-PAYMENT RETURN HANDLER & BOOK SALE EMAIL DISPATCHER
 // ==========================================================================
 function sendBookSaleEmailNotification(order, statusLabel = 'COMPLETE') {
-    if (!order || !order.orderNumber) return;
+    if (!order || !order.orderNumber || order.orderNumber === 'FLP-ORDER') return;
+    if (Number(order.total || 0) <= 0) return;
 
     // Deduplicate client-side email dispatch per orderNumber
     let notified = [];
@@ -5404,24 +5507,37 @@ function sendBookSaleEmailNotification(order, statusLabel = 'COMPLETE') {
 function checkPaymentReturn() {
     const params = new URLSearchParams(window.location.search);
     const payment = params.get('payment');
-    const orderNumber = params.get('order') || 'FLP-ORDER';
-    const amountParam = params.get('amount') || '0.00';
+    const orderNumber = params.get('order');
+    const amountParam = params.get('amount');
 
     if (payment === 'success') {
-        // Clear active cart
-        clearCart();
+        const urlOrderNumber = orderNumber ? orderNumber.trim() : '';
+        const urlAmount = Number(amountParam || 0);
 
-        // Get saved order details
+        // Require valid order & positive amount in URL parameters (PayFast return_url always supplies both)
+        if (!urlOrderNumber || urlOrderNumber === 'FLP-ORDER' || urlAmount <= 0) {
+            window.history.replaceState({}, document.title, window.location.pathname);
+            return;
+        }
+
+        // Get saved order details and clear pending order so it cannot be replayed
         let order = null;
         try {
             order = JSON.parse(localStorage.getItem('flp_pending_order'));
+            localStorage.removeItem('flp_pending_order');
         } catch (e) {}
 
-        // Send book sale email notification to admin@forlittlepeople.co.za CC tsoanelomodise@gmail.com
+        const resolvedOrderNumber = urlOrderNumber;
+        const resolvedAmount = urlAmount;
+
+        // Clear active cart
+        clearCart();
+
+        // Send book sale email notification to admin@forlittlepeople.co.za CC tsoanelomodise@gmail.com, tricia.modise@gmail.com
         sendBookSaleEmailNotification(order || {
-            orderNumber: orderNumber,
+            orderNumber: resolvedOrderNumber,
             date: new Date().toLocaleDateString('en-ZA'),
-            total: amountParam,
+            total: resolvedAmount.toFixed(2),
             items: [],
             customer: {}
         }, 'COMPLETE');
@@ -5538,6 +5654,6 @@ window.closeSuccessModal = closeSuccessModal;
 }
 
     </script>
-    <script src="flp-assets/ecommerce.js?v=202611181330"></script>
+    <script src="flp-assets/ecommerce.js?v=202612101731"></script>
 </body>
 </html>

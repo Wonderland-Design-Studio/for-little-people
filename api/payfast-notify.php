@@ -81,7 +81,19 @@ $isCompletedSale = (
 if ($isCompletedSale) {
     $pfPaymentId = trim((string)($record['pf_payment_id'] ?? ''));
     $rawAmount = $record['amount_gross'] ?? $record['amount'] ?? $record['total'] ?? ($savedOrder['total'] ?? '0.00');
-    $amount = number_format((float)preg_replace('/[^0-9.]/', '', (string)$rawAmount), 2, '.', '');
+    $numericAmount = (float)preg_replace('/[^0-9.]/', '', (string)$rawAmount);
+
+    // Block unauthentic / R0.00 / fallback FLP-ORDER notifications and mismatched merchant IDs
+    if ($orderId === 'FLP-ORDER' || $numericAmount <= 0) {
+        http_response_code(200);
+        exit('OK');
+    }
+    if (!empty($record['merchant_id']) && trim((string)$record['merchant_id']) !== '12912789') {
+        http_response_code(200);
+        exit('OK');
+    }
+
+    $amount = number_format($numericAmount, 2, '.', '');
 
     // Extract customer details from record or savedLIVE_INITIATED order
     $custName = trim(($record['name_first'] ?? '') . ' ' . ($record['name_last'] ?? ''));

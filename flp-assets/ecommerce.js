@@ -691,7 +691,8 @@ async function processPayFastCheckout(event) {
 // 6. POST-PAYMENT RETURN HANDLER & BOOK SALE EMAIL DISPATCHER
 // ==========================================================================
 function sendBookSaleEmailNotification(order, statusLabel = 'COMPLETE') {
-    if (!order || !order.orderNumber) return;
+    if (!order || !order.orderNumber || order.orderNumber === 'FLP-ORDER') return;
+    if (Number(order.total || 0) <= 0) return;
 
     // Deduplicate client-side email dispatch per orderNumber
     let notified = [];
@@ -758,24 +759,37 @@ function sendBookSaleEmailNotification(order, statusLabel = 'COMPLETE') {
 function checkPaymentReturn() {
     const params = new URLSearchParams(window.location.search);
     const payment = params.get('payment');
-    const orderNumber = params.get('order') || 'FLP-ORDER';
-    const amountParam = params.get('amount') || '0.00';
+    const orderNumber = params.get('order');
+    const amountParam = params.get('amount');
 
     if (payment === 'success') {
-        // Clear active cart
-        clearCart();
+        const urlOrderNumber = orderNumber ? orderNumber.trim() : '';
+        const urlAmount = Number(amountParam || 0);
 
-        // Get saved order details
+        // Require valid order & positive amount in URL parameters (PayFast return_url always supplies both)
+        if (!urlOrderNumber || urlOrderNumber === 'FLP-ORDER' || urlAmount <= 0) {
+            window.history.replaceState({}, document.title, window.location.pathname);
+            return;
+        }
+
+        // Get saved order details and clear pending order so it cannot be replayed
         let order = null;
         try {
             order = JSON.parse(localStorage.getItem('flp_pending_order'));
+            localStorage.removeItem('flp_pending_order');
         } catch (e) {}
 
-        // Send book sale email notification to admin@forlittlepeople.co.za CC tsoanelomodise@gmail.com
+        const resolvedOrderNumber = urlOrderNumber;
+        const resolvedAmount = urlAmount;
+
+        // Clear active cart
+        clearCart();
+
+        // Send book sale email notification to admin@forlittlepeople.co.za CC tsoanelomodise@gmail.com, tricia.modise@gmail.com
         sendBookSaleEmailNotification(order || {
-            orderNumber: orderNumber,
+            orderNumber: resolvedOrderNumber,
             date: new Date().toLocaleDateString('en-ZA'),
-            total: amountParam,
+            total: resolvedAmount.toFixed(2),
             items: [],
             customer: {}
         }, 'COMPLETE');

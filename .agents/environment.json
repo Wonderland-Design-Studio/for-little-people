@@ -1,0 +1,9 @@
+{
+  "install": "npm install --no-audit --no-fund",
+  "terminals": [
+    {
+      "name": "For Little People Preview",
+      "command": "node server.js"
+    }
+  ]
+}

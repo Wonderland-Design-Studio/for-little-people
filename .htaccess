@@ -46,10 +46,15 @@ AddCharset UTF-8 .html .css .js .json .svg
 # 5. Browser Caching (Cache-Control & Expires)
 <IfModule mod_expires.c>
     ExpiresActive On
-    ExpiresDefault "access plus 1 month"
+    ExpiresDefault "access plus 0 seconds"
 
-    # HTML - short cache for fresh updates
-    ExpiresByType text/html "access plus 1 hour"
+    # HTML, API & Scripts - always revalidate for fresh updates
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType text/plain "access plus 0 seconds"
+    ExpiresByType application/json "access plus 0 seconds"
+    ExpiresByType application/javascript "access plus 0 seconds"
+    ExpiresByType text/javascript "access plus 0 seconds"
+    ExpiresByType text/css "access plus 0 seconds"
 
     # Media & Images - 1 year cache
     ExpiresByType image/jpeg "access plus 1 year"
@@ -67,14 +72,18 @@ AddCharset UTF-8 .html .css .js .json .svg
     # Security Headers
     Header set X-Content-Type-Options "nosniff"
     Header set X-Frame-Options "SAMEORIGIN"
-    
+
     # Cache Control for static media
     <FilesMatch "\.(ico|jpe?g|png|gif|webp|svg|mp4|woff2?)$">
         Header set Cache-Control "max-age=31536000, public, immutable"
     </FilesMatch>
-    
-    <FilesMatch "\.(html)$">
-        Header set Cache-Control "max-age=3600, must-revalidate, public"
+
+    <FilesMatch "\.(html|php|json)$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
+    </FilesMatch>
+
+    <FilesMatch "\.(js|css)$">
+        Header set Cache-Control "no-cache, must-revalidate, max-age=0"
     </FilesMatch>
 </IfModule>
 
