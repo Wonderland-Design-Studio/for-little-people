@@ -3,9 +3,11 @@
 ## Overview
 **For Little People** (`https://forlittlepeople.co.za`) is a South African children's book publisher and animation studio founded by **Thabisile Sambo**.
 
+- **Canonical Local Working Folder**: `G:\My Drive\01_Six Impossible Things\Projects\For Little People\Wordpress` (all local work, builds, and Git commits must run strictly inside this folder; do not create or write files under `c:\Users\asus\git\for little people`).
+
 The repository contains both:
 1. **Custom WordPress + WooCommerce Theme** (`wp-theme/for-little-people/`): Production WordPress theme with 1-click WooCommerce store setup (`inc/flp-store-setup.php`) and official **PayFast Payment Gateway for WooCommerce** integration.
-2. **Standalone Static Site & Local Preview** (`index.html`, `flp-assets/`, `server.js`, `api/`): Reference static build and local Node preview server (`PORT=3008`).
+2. **Standalone Static Preview** (`index.html`, `flp-assets/`, `server.js`): Reference source and local Node preview server (`PORT=3008`).
 
 ## Store & Pricing Rules
 - **Currency**: South African Rand (`ZAR`, `R`)

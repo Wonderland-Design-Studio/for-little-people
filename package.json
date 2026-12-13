@@ -6,8 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
-    "build:theme": "node scripts/build-wp-theme.js",
-    "wp": "php -S 127.0.0.1:8085 -t wordpress wordpress/router.php"
+    "build:theme": "node scripts/build-wp-theme.js"
   },
   "keywords": [],
   "author": "",
