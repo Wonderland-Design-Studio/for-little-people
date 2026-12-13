@@ -5,7 +5,7 @@ const zlib = require('zlib');
 const rootDir = path.resolve(__dirname, '..');
 const themeDir = path.join(rootDir, 'wp-theme', 'for-little-people');
 const html = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8').replace(/\r\n/g, '\n');
-const ecomCss = fs.readFileSync(path.join(rootDir, 'assets', 'ecommerce.css'), 'utf8').replace(/\r\n/g, '\n');
+const ecomCss = fs.readFileSync(path.join(rootDir, 'flp-assets', 'ecommerce.css'), 'utf8').replace(/\r\n/g, '\n');
 
 fs.mkdirSync(path.join(themeDir, 'assets', 'js'), { recursive: true });
 fs.mkdirSync(path.join(themeDir, 'assets', 'css'), { recursive: true });
@@ -269,11 +269,16 @@ console.log('Wrote assets/js/theme-ui.js');
 
 // 6. Copy required visual assets into theme's flp-assets/ + screenshot.png
 const skipAssets = new Set([
+    'desktop.ini',
+    'Thumbs.db',
+    '.DS_Store',
     'DemoMockBook_cover.png',
     'Animated_Christmas_Background.mp4',
     'Animated_Christmas_Emarald_Background.mp4',
     'christmas-background.jpg',
     'christmas-emerald-poster.jpg',
+    'news_1.jpg',
+    'news_3.jpg',
     'ecommerce.js',
     'ecommerce.css'
 ]);
@@ -335,6 +340,7 @@ function createPosixZip(parentDir, folderName, outZipPath) {
 
     function walk(currentDir, relPrefix) {
         for (const item of fs.readdirSync(currentDir, { withFileTypes: true })) {
+            if (item.name === 'desktop.ini' || item.name === 'Thumbs.db' || item.name === '.DS_Store') continue;
             const fullPath = path.join(currentDir, item.name);
             const posixRel = `${relPrefix}/${item.name}`;
             if (item.isDirectory()) {

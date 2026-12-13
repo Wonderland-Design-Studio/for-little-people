@@ -1,6 +1,6 @@
 <?php
 /**
- * For Little People — Front Page Template
+ * For Little People â€” Front Page Template
  */
 if (!defined('ABSPATH')) {
     exit;

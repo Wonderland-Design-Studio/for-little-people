@@ -153,11 +153,11 @@ function resolveFilePath(baseDir, reqPath) {
     const baseName = path.basename(reqPath);
     const strippedBase = baseName.replace(/-\d+x\d+(?=\.[a-zA-Z]+$)/, '');
     for (const name of [baseName, strippedBase]) {
-      const assetMatch = path.join(baseDir, 'assets', name);
+      const assetMatch = path.join(baseDir, 'flp-assets', name);
       if (fs.existsSync(assetMatch) && fs.statSync(assetMatch).isFile()) {
         return assetMatch;
       }
-      const newsMatch = path.join(baseDir, 'assets', 'news', name);
+      const newsMatch = path.join(baseDir, 'flp-assets', 'news', name);
       if (fs.existsSync(newsMatch) && fs.statSync(newsMatch).isFile()) {
         return newsMatch;
       }
@@ -169,13 +169,13 @@ function resolveFilePath(baseDir, reqPath) {
     const baseName = path.basename(reqPath);
     const strippedBase = baseName.replace(/-\d+x\d+(?=\.[a-zA-Z]+$)/, '');
     for (const name of [baseName, strippedBase]) {
-      const assetMatch = path.join(baseDir, 'assets', name);
+      const assetMatch = path.join(baseDir, 'flp-assets', name);
       try {
         if (fs.existsSync(assetMatch) && fs.statSync(assetMatch).isFile()) {
           return assetMatch;
         }
       } catch (_) {}
-      const newsMatch = path.join(baseDir, 'assets', 'news', name);
+      const newsMatch = path.join(baseDir, 'flp-assets', 'news', name);
       try {
         if (fs.existsSync(newsMatch) && fs.statSync(newsMatch).isFile()) {
           return newsMatch;

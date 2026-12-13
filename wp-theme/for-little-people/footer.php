@@ -1,6 +1,6 @@
 <?php
 /**
- * For Little People — Footer & Global Modals Template
+ * For Little People â€” Footer & Global Modals Template
  */
 if (!defined('ABSPATH')) {
     exit;

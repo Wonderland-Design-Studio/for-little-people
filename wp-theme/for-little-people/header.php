@@ -1,6 +1,6 @@
 <?php
 /**
- * For Little People — Header Template
+ * For Little People â€” Header Template
  */
 if (!defined('ABSPATH')) {
     exit;
